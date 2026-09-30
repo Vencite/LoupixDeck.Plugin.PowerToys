@@ -21,7 +21,7 @@ public sealed class PowerToysPlugin : LoupixPlugin, IMenuContributor
 
     public override IReadOnlyList<CommandGroupDescriptor> GetCommandGroups() =>
     [
-        new() { Group = "PowerToys", Description = "Microsoft PowerToys shortcuts", Icon = "\U000F05A9" }
+        new() { Group = "PowerToys", Description = "Microsoft PowerToys shortcuts", Icon = "\U000F1064" }
     ];
 
     public Task<IReadOnlyList<MenuNode>> GetMenuNodes(ButtonTargets target)

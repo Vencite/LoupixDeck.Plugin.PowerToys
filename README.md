@@ -50,7 +50,7 @@ The release package is built by the official LoupixDeck Plugin SDK workflow. For
 
 ## Use
 
-Add a PowerToys action from the LoupixDeck command picker to a button. Button artwork uses LoupixDeck's standard layers, which you can edit in LoupixDeck. If an icon is absent, select it manually in the symbol picker. The plugin reads its current shortcut from PowerToys settings each time the button is pressed and sends it through LoupixDeck. You do not need to copy shortcuts into the plugin. Changes made in PowerToys take effect without restarting LoupixDeck. A missing or invalid shortcut is reported in the plugin log.
+Add a PowerToys action from the LoupixDeck command picker to a button. Button artwork uses LoupixDeck's standard layers, which you can edit in LoupixDeck. Automatic icons require a LoupixDeck build containing the fix for [#303](https://github.com/RadiatorTwo/LoupixDeck/issues/303). For existing buttons, reassign the action or change its symbol manually. The plugin reads its current shortcut from PowerToys settings each time the button is pressed and sends it through LoupixDeck. You do not need to copy shortcuts into the plugin. Changes made in PowerToys take effect without restarting LoupixDeck. A missing or invalid shortcut is reported in the plugin log.
 
 ## Development
 
