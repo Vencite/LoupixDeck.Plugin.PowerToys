@@ -61,6 +61,15 @@ if (commands.Any(command =>
         (command.SupportedTargets & ButtonTargets.TouchButton) == 0))
     throw new Exception("PowerToys commands must be plain actions supporting touch buttons.");
 
+foreach (var command in commands)
+{
+    var layers = command.Descriptor.ButtonLayout!.Layers;
+    if (layers.Count != 2 || layers[0].Glyph != command.Descriptor.Icon ||
+        layers[1].Text is not { Length: > 0 and <= 10 } ||
+        layers[0].OffsetY + 45 * layers[0].IconScale >= layers[1].OffsetY - layers[1].BoxHeight / 2)
+        throw new Exception($"Overlapping or missing layers for {command.Descriptor.CommandName}");
+}
+
 var root = Path.Combine(Path.GetTempPath(), "powertoys-smoke-" + Guid.NewGuid());
 Directory.CreateDirectory(root);
 try

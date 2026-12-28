@@ -45,7 +45,42 @@ public sealed class PowerToysHotkeyCommand(PowerToysHotkeyDefinition definition)
         DisplayName = definition.DisplayName,
         Group = "PowerToys",
         Icon = definition.Icon,
+        ButtonLayout = new()
+        {
+            Mode = ButtonLayoutMode.Custom,
+            Layers =
+            [
+                new() { Kind = ButtonLayerKind.Symbol, Glyph = definition.Icon, IconScale = 0.5, OffsetY = -12 },
+                new() { Kind = ButtonLayerKind.Text, Text = Caption(definition.DisplayName),
+                    TextSize = 12, BoxWidth = 86, BoxHeight = 20, OffsetY = 26 }
+            ]
+        },
         HiddenFromMenu = true
+    };
+
+    private static string Caption(string name) => name switch
+    {
+        "Advanced Paste" => "Adv. Paste",
+        "Paste as Plain Text" => "Plain text",
+        "Paste as Markdown" => "Markdown",
+        "Paste as JSON" => "JSON",
+        "Always On Top" => "On top",
+        "Increase Opacity" => "Opacity +",
+        "Decrease Opacity" => "Opacity -",
+        "FancyZones Editor" => "FancyZones",
+        "Crop and Lock Thumbnail" => "Thumbnail",
+        "Crop and Lock Reparent" => "Reparent",
+        "Crop and Lock Screenshot" => "Screenshot",
+        "Mouse Highlighter" => "Highlight",
+        "Mouse Pointer Crosshairs" => "Crosshairs",
+        "Gliding Cursor" => "Glide",
+        "Cursor Wrap" => "Wrap",
+        "Color Picker" => "Pick color",
+        "Text Extractor" => "Grab text",
+        "Screen Ruler" => "Ruler",
+        "PowerToys Run" => "Run",
+        "Shortcut Guide" => "Shortcuts",
+        _ => name
     };
 
     public ButtonTargets SupportedTargets => ButtonTargets.TouchButton | ButtonTargets.SimpleButton;
