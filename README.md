@@ -1,6 +1,6 @@
 # PowerToys for LoupixDeck
 
-Control Microsoft PowerToys from [LoupixDeck](https://github.com/RadiatorTwo/LoupixDeck) using the shortcuts configured in PowerToys. Version 0.2.1 provides 22 actions.
+Control Microsoft PowerToys from [LoupixDeck](https://github.com/RadiatorTwo/LoupixDeck) using the shortcuts configured in PowerToys. Version 1.0.0 provides 23 button actions and an opacity dial.
 
 <p align="center">
   <img src="images/deck-overview.png" alt="PowerToys actions on a LoupixDeck device" width="900">
@@ -8,7 +8,7 @@ Control Microsoft PowerToys from [LoupixDeck](https://github.com/RadiatorTwo/Lou
 
 ## Actions
 
-The command picker groups 22 `PowerToys` actions into category folders under Plugins:
+The command picker groups 23 `PowerToys` actions into category folders under Plugins:
 
 <p align="center">
   <img src="images/command-picker.png" alt="PowerToys actions in the LoupixDeck command picker" width="760">
@@ -26,6 +26,7 @@ The command picker groups 22 `PowerToys` actions into category folders under Plu
 - Crop and Lock Reparent
 - Crop and Lock Screenshot
 - Workspaces
+- Gliding Cursor
 - Mouse Highlighter
 - Mouse Jump
 - Mouse Pointer Crosshairs
@@ -40,17 +41,21 @@ The command picker groups 22 `PowerToys` actions into category folders under Plu
 ## Requirements
 
 - Windows with LoupixDeck and Microsoft PowerToys installed.
-- A LoupixDeck Plugin SDK compatible with version 1.26.0.
+- LoupixDeck 1.72.0 or later.
 
 ## Installation
 
-Download `powertoys-0.2.1-windows.zip` from the [GitHub Releases page](https://github.com/Vencite/LoupixDeck.Plugin.PowerToys/releases). In LoupixDeck, open the Plugins window and install the downloaded ZIP. Restart LoupixDeck if requested.
+Download `powertoys-1.0.0-windows.zip` from the [GitHub Releases page](https://github.com/Vencite/LoupixDeck.Plugin.PowerToys/releases). In LoupixDeck, open the Plugins window and install the downloaded ZIP. Restart LoupixDeck if requested.
 
 The release package is built by the official LoupixDeck Plugin SDK workflow. For a local build, follow [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Use
 
-Add a PowerToys action from the LoupixDeck command picker to a button. Button artwork uses LoupixDeck's standard layers, which you can edit in LoupixDeck. Automatic icons require a LoupixDeck build containing the fix for [#303](https://github.com/RadiatorTwo/LoupixDeck/issues/303). For existing buttons, reassign the action or change its symbol manually. The plugin reads its current shortcut from PowerToys settings each time the button is pressed and sends it through LoupixDeck. You do not need to copy shortcuts into the plugin. Changes made in PowerToys take effect without restarting LoupixDeck. A missing or invalid shortcut is reported in the plugin log.
+Add a PowerToys action from the LoupixDeck command picker to a button. Button artwork uses LoupixDeck's standard layers, which you can edit in LoupixDeck. For existing buttons, reassign the action or change its symbol manually. The plugin reads its current shortcut from PowerToys settings each time the button is pressed and sends it through LoupixDeck. You do not need to copy shortcuts into the plugin. Changes made in PowerToys take effect without restarting LoupixDeck. A missing or invalid shortcut is reported in the plugin log.
+
+Assign **Window opacity** to a dial. Turn to change opacity or press to toggle Always On Top. The dial uses the three shortcuts configured in PowerToys.
+
+In plugin settings, **Check shortcuts** reports whether PowerToys is running and lists the shortcuts it can read. A configured shortcut may belong to a disabled module. Availability depends on your PowerToys version.
 
 ## Development
 

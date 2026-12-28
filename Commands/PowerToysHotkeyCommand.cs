@@ -19,17 +19,18 @@ public sealed class PowerToysHotkeyCommand(PowerToysHotkeyDefinition definition)
         Create("PowerToys.AdvancedPaste.Markdown", "Paste as Markdown", Clipboard, "AdvancedPaste", "\U000F0274", "properties", "paste-as-markdown-hotkey"),
         Create("PowerToys.AdvancedPaste.Json", "Paste as JSON", Clipboard, "AdvancedPaste", "\U000F0626", "properties", "paste-as-json-hotkey"),
         Create("PowerToys.AlwaysOnTop.Toggle", "Always On Top", WindowLayout, "AlwaysOnTop", "\U000F0403", "properties", "hotkey", "value"),
-        Create("PowerToys.AlwaysOnTop.IncreaseOpacity", "Increase Opacity", WindowLayout, "AlwaysOnTop", "\U000F05CC", "properties", "increase-opacity-hotkey", "value"),
-        Create("PowerToys.AlwaysOnTop.DecreaseOpacity", "Decrease Opacity", WindowLayout, "AlwaysOnTop", "\U000F05CC", "properties", "decrease-opacity-hotkey", "value"),
+        Create("PowerToys.AlwaysOnTop.IncreaseOpacity", "Increase Opacity", WindowLayout, "AlwaysOnTop", "\U000F0417", "properties", "increase-opacity-hotkey", "value"),
+        Create("PowerToys.AlwaysOnTop.DecreaseOpacity", "Decrease Opacity", WindowLayout, "AlwaysOnTop", "\U000F0376", "properties", "decrease-opacity-hotkey", "value"),
         Create("PowerToys.FancyZones.Editor", "FancyZones Editor", WindowLayout, "FancyZones", "\U000F0F8D", "properties", "fancyzones_editor_hotkey", "value"),
-        Create("PowerToys.CropAndLock.Thumbnail", "Crop and Lock Thumbnail", WindowLayout, "CropAndLock", "\U000F019E", "properties", "thumbnail-hotkey", "value"),
+        Create("PowerToys.CropAndLock.Thumbnail", "Crop and Lock Thumbnail", WindowLayout, "CropAndLock", "\U000F0E57", "properties", "thumbnail-hotkey", "value"),
         Create("PowerToys.CropAndLock.Reparent", "Crop and Lock Reparent", WindowLayout, "CropAndLock", "\U000F019E", "properties", "reparent-hotkey", "value"),
-        Create("PowerToys.CropAndLock.Screenshot", "Crop and Lock Screenshot", WindowLayout, "CropAndLock", "\U000F019E", "properties", "screenshot-hotkey", "value"),
+        Create("PowerToys.CropAndLock.Screenshot", "Crop and Lock Screenshot", WindowLayout, "CropAndLock", "\U000F0D5D", "properties", "screenshot-hotkey", "value"),
         Create("PowerToys.Workspaces.Activate", "Workspaces", WindowLayout, "Workspaces", "\U000F056E", "properties", "hotkey", "value"),
         Create("PowerToys.MouseHighlighter.Toggle", "Mouse Highlighter", Mouse, "MouseHighlighter", "\U000F037D", "properties", "activation_shortcut"),
         Create("PowerToys.MouseJump.Activate", "Mouse Jump", Mouse, "MouseJump", "\U000F01BE", "properties", "activation_shortcut"),
         Create("PowerToys.MouseCrosshairs.Toggle", "Mouse Pointer Crosshairs", Mouse, "MousePointerCrosshairs", "\U000F01A4", "properties", "activation_shortcut"),
-        Create("PowerToys.CursorWrap.Toggle", "Cursor Wrap", Mouse, "CursorWrap", "\U000F01BE", "properties", "activation_shortcut"),
+        Create("PowerToys.CursorWrap.Toggle", "Cursor Wrap", Mouse, "CursorWrap", "\U000F084E", "properties", "activation_shortcut"),
+        Create("PowerToys.MouseCrosshairs.Glide", "Gliding Cursor", Mouse, "MousePointerCrosshairs", "\U000F01A3", "properties", "gliding_cursor_activation_shortcut"),
         Create("PowerToys.ColorPicker.Activate", "Color Picker", Tools, "ColorPicker", "\U000F020A", "properties", "ActivationShortcut"),
         Create("PowerToys.TextExtractor.Activate", "Text Extractor", Tools, "TextExtractor", "\U000F113D", "properties", "ActivationShortcut"),
         Create("PowerToys.MeasureTool.Activate", "Screen Ruler", Tools, "Measure Tool", "\U000F046D", "properties", "ActivationShortcut"),
@@ -49,7 +50,9 @@ public sealed class PowerToysHotkeyCommand(PowerToysHotkeyDefinition definition)
 
     public ButtonTargets SupportedTargets => ButtonTargets.TouchButton | ButtonTargets.SimpleButton;
 
-    public Task Execute(CommandContext ctx)
+    public Task Execute(CommandContext ctx) => Send(ctx, 1);
+
+    internal Task Send(CommandContext ctx, int count)
     {
         if (!PowerToysSettingsReader.TryRead(definition, out var hotkey))
         {
@@ -59,9 +62,12 @@ public sealed class PowerToysHotkeyCommand(PowerToysHotkeyDefinition definition)
 
         try
         {
-            var command = hotkey!.HostCommand;
-            ctx.Host.Logger.Info($"PowerToys {definition.DisplayName}: executing {command}.");
-            ctx.Host.ExecuteCommand(command);
+            for (int i = 0; i < count; i++)
+            {
+                if (ctx.Host.Input.SendKeyCombination(hotkey!.KeyCombination)) continue;
+                ctx.Host.Logger.Warn($"PowerToys {definition.DisplayName} shortcut was rejected by the input backend.");
+                break;
+            }
         }
         catch (Exception exception)
         {

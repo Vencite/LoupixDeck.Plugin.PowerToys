@@ -5,6 +5,7 @@ using LoupixDeck.Plugin.PowerToys.Commands;
 using LoupixDeck.Plugin.PowerToys.PowerToys;
 using LoupixDeck.PluginSdk;
 
+Check("Win+Alt+period", """{"win":true,"ctrl":false,"alt":true,"shift":false,"code":190,"key":""}""");
 Check("Win+Ctrl+C", """{"win":true,"ctrl":true,"alt":false,"shift":false,"code":67,"key":""}""");
 Check("Win+Shift+T", """{"win":true,"ctrl":false,"alt":false,"shift":true,"code":84,"key":""}""");
 Check("Alt+Space", """{"win":false,"ctrl":false,"alt":true,"shift":false,"code":32,"key":""}""");
@@ -22,6 +23,10 @@ if (PowerToysHotkey.TryParse(JsonDocument.Parse("""{"win":true,"ctrl":false,"alt
 
 var commands = PowerToysHotkeyCommand.All.Cast<PowerToysHotkeyCommand>().ToArray();
 var plugin = new PowerToysPlugin();
+if (plugin.GetCommands().OfType<IAdjustmentCommand>().Single().Descriptor.CommandName != "PowerToys.AlwaysOnTop.Opacity" ||
+    commands.Select(c => c.Descriptor.Icon).Distinct().Count() != commands.Length ||
+    plugin.SettingsActions.Single().Label != "Check shortcuts")
+    throw new Exception("Missing opacity dial, distinct icons or diagnostics.");
 var groups = plugin.GetCommandGroups();
 var legacyIds = new[]
 {
@@ -29,7 +34,7 @@ var legacyIds = new[]
     "PowerToys.PowerLauncher.Activate", "PowerToys.ShortcutGuide.Activate", "PowerToys.TextExtractor.Activate",
     "PowerToys.MeasureTool.Activate", "PowerToys.MouseHighlighter.Toggle"
 };
-if (commands.Length != 22 || commands.Select(command => command.Descriptor.CommandName).Distinct().Count() != 22 ||
+if (commands.Length != 23 || commands.Select(command => command.Descriptor.CommandName).Distinct().Count() != 23 ||
     legacyIds.Any(id => commands.All(command => command.Descriptor.CommandName != id)) ||
     groups.Count != 1 || groups[0].Group != "PowerToys" ||
     commands.Any(command => command.Descriptor.Group != "PowerToys" || !command.Descriptor.HiddenFromMenu))
@@ -83,7 +88,7 @@ try
 
         File.WriteAllText(file, Nest(definition.PropertyPath, direct));
         if (!PowerToysSettingsReader.TryRead(definition, out var hotkey, root) ||
-            hotkey?.HostCommand != "System.KeyCombination(Win+Ctrl+C)")
+            hotkey?.KeyCombination != "Win+Ctrl+C")
             throw new Exception($"Shortcut read failed: {definition.CommandId}");
         File.Delete(file);
     }

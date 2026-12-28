@@ -1,23 +1,42 @@
 using System.Reflection;
+using LoupixDeck.Plugin.PowerToys.PowerToys;
 using LoupixDeck.Plugin.PowerToys.Commands;
 using LoupixDeck.PluginSdk;
 
 namespace LoupixDeck.Plugin.PowerToys;
 
-public sealed class PowerToysPlugin : LoupixPlugin, IMenuContributor
+public sealed class PowerToysPlugin : LoupixPlugin, IMenuContributor, IPluginSettingsPage
 {
     public override PluginMetadata Metadata { get; } = new()
     {
         Id = "powertoys",
         Name = "PowerToys",
-        Version = new Version(0, 2, 1),
+        Version = new Version(1, 0, 0),
         SdkVersion = SdkInfo.Version,
         Author = "Vencite",
         Description = "Control Microsoft PowerToys directly from LoupixDeck.",
         Icon = LoadEmbeddedIcon()
     };
 
-    public override IEnumerable<IPluginCommand> GetCommands() => PowerToysHotkeyCommand.All;
+    public override IEnumerable<IPluginCommand> GetCommands() => [..PowerToysHotkeyCommand.All, new OpacityCommand()];
+
+    public IReadOnlyList<PluginSettingDescriptor> SettingsSchema => [];
+    public void OnSettingsSaved() { }
+    public IReadOnlyList<PluginSettingAction> SettingsActions { get; } =
+    [
+        new() { Label = "Check shortcuts", Invoke = () => Task.Run(CheckShortcuts) }
+    ];
+
+    private static string CheckShortcuts()
+    {
+        var processes = System.Diagnostics.Process.GetProcessesByName("PowerToys");
+        string status = processes.Length > 0 ? "PowerToys running" : "PowerToys not detected";
+        foreach (var process in processes) process.Dispose();
+        return string.Join(Environment.NewLine, PowerToysHotkeyCommand.All.Cast<PowerToysHotkeyCommand>()
+            .Select(c => $"{c.Definition.DisplayName} - " +
+                (PowerToysSettingsReader.TryRead(c.Definition, out var key) ? key!.KeyCombination : "Missing or invalid"))
+            .Prepend(status));
+    }
 
     public override IReadOnlyList<CommandGroupDescriptor> GetCommandGroups() =>
     [

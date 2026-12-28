@@ -5,7 +5,7 @@ This repository contains the Windows-only PowerToys plugin for LoupixDeck.
 ## Requirements
 
 - .NET 10 SDK in WSL or Linux for repository work
-- LoupixDeck.PluginSdk 1.26.0
+- LoupixDeck.PluginSdk 1.39.0
 - Windows with LoupixDeck and Microsoft PowerToys for runtime checks
 
 The plugin targets `net10.0`.
