@@ -1,66 +1,59 @@
-# PowerToys for LoupixDeck
-
-Control Microsoft PowerToys from [LoupixDeck](https://github.com/RadiatorTwo/LoupixDeck) using the shortcuts configured in PowerToys. Version 1.0.0 provides 23 button actions and an opacity dial.
-
 <p align="center">
-  <img src="images/deck-overview.png" alt="PowerToys actions on a LoupixDeck device" width="900">
+  <img src="icon.png" alt="PowerToys logo" width="128">
 </p>
 
-## Actions
-
-The command picker groups 23 `PowerToys` actions into category folders under Plugins:
+<h1 align="center">PowerToys for LoupixDeck</h1>
 
 <p align="center">
-  <img src="images/command-picker.png" alt="PowerToys actions in the LoupixDeck command picker" width="760">
+  <a href="https://github.com/Vencite/LoupixDeck.Plugin.PowerToys/releases"><img src="https://img.shields.io/github/v/release/Vencite/LoupixDeck.Plugin.PowerToys?style=flat-square&label=version&color=4fc3f7" alt="Latest version"></a>
+  <a href="https://github.com/RadiatorTwo/LoupixDeck"><img src="https://img.shields.io/badge/LoupixDeck-1.72%2B-2a2a32?style=flat-square" alt="LoupixDeck 1.72 or later"></a>
+  <img src="https://img.shields.io/badge/platform-Windows-2a2a32?style=flat-square" alt="Windows">
+  <a href="https://github.com/Vencite/LoupixDeck.Plugin.PowerToys/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Vencite/LoupixDeck.Plugin.PowerToys/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2a2a32?style=flat-square" alt="MIT license"></a>
 </p>
 
-- Advanced Paste
-- Paste as Plain Text
-- Paste as Markdown
-- Paste as JSON
-- Always On Top
-- Increase Opacity
-- Decrease Opacity
-- FancyZones Editor
-- Crop and Lock Thumbnail
-- Crop and Lock Reparent
-- Crop and Lock Screenshot
-- Workspaces
-- Gliding Cursor
-- Mouse Highlighter
-- Mouse Jump
-- Mouse Pointer Crosshairs
-- Cursor Wrap
-- Color Picker
-- Text Extractor
-- Screen Ruler
-- Peek
-- PowerToys Run
-- Shortcut Guide
+Use Microsoft PowerToys from the keys and dials of your [LoupixDeck](https://github.com/RadiatorTwo/LoupixDeck).
 
-## Requirements
+Pick a color, grab text from the screen or keep a window on top with one press. There are 23 actions and a dial for window opacity.
 
-- Windows with LoupixDeck and Microsoft PowerToys installed.
-- LoupixDeck 1.72.0 or later.
+![All 23 PowerToys actions on two pages of the deck](images/deck.webp)
 
-## Installation
+You don't have to copy any shortcuts. The plugin reads them from PowerToys every time you press a key, so your own changes work right away.
 
-Download `powertoys-1.0.0-windows.zip` from the [GitHub Releases page](https://github.com/Vencite/LoupixDeck.Plugin.PowerToys/releases). In LoupixDeck, open the Plugins window and install the downloaded ZIP. Restart LoupixDeck if requested.
+## Install
 
-The release package is built by the official LoupixDeck Plugin SDK workflow. For a local build, follow [DEVELOPMENT.md](DEVELOPMENT.md).
+You need Windows, [Microsoft PowerToys](https://github.com/microsoft/PowerToys) and LoupixDeck 1.72.0 or later.
 
-## Use
+1. In LoupixDeck, open the Plugins window and install **PowerToys** from the store. You can also download the ZIP from [Releases](https://github.com/Vencite/LoupixDeck.Plugin.PowerToys/releases) and install it there.
+2. Turn the plugin on for your deck.
+3. Drag actions from the **PowerToys** group to your keys.
 
-Add a PowerToys action from the LoupixDeck command picker to a button. Button artwork uses LoupixDeck's standard layers, which you can edit in LoupixDeck. For existing buttons, reassign the action or change its symbol manually. The plugin reads its current shortcut from PowerToys settings each time the button is pressed and sends it through LoupixDeck. You do not need to copy shortcuts into the plugin. Changes made in PowerToys take effect without restarting LoupixDeck. A missing or invalid shortcut is reported in the plugin log.
+## What you get
 
-Assign **Window opacity** to a dial. Turn to change opacity or press to toggle Always On Top. The dial uses the three shortcuts configured in PowerToys.
+| Folder | Actions |
+| --- | --- |
+| **Clipboard** | Advanced Paste, Paste as Plain Text, Paste as Markdown, Paste as JSON |
+| **Window & Layout** | Always On Top, Increase Opacity, Decrease Opacity, FancyZones Editor, Crop and Lock (Thumbnail, Reparent, Screenshot), Workspaces |
+| **Mouse** | Mouse Highlighter, Mouse Jump, Mouse Pointer Crosshairs, Cursor Wrap, Gliding Cursor |
+| **Tools** | Color Picker, Text Extractor, Screen Ruler, Peek |
+| **Launch & Search** | PowerToys Run, Shortcut Guide |
 
-In plugin settings, **Check shortcuts** reports whether PowerToys is running and lists the shortcuts it can read. A configured shortcut may belong to a disabled module. Availability depends on your PowerToys version.
+**Window opacity** is for a dial. Turn it to change the opacity of a window that is always on top. Press it to turn Always On Top on or off.
 
-## Development
+Icons and labels are normal LoupixDeck layers, so you can change them.
 
-Build, validation and release instructions are in [DEVELOPMENT.md](DEVELOPMENT.md).
+## Something doesn't work?
+
+Open the plugin settings and press **Check shortcuts**. It tells you if PowerToys is running and lists the shortcuts the plugin can read.
+
+- **A key does nothing.** Check that the tool is turned on in PowerToys and has a shortcut.
+- **A shortcut is missing on the list.** Your PowerToys version may not have this tool yet. The LoupixDeck log says which shortcut is missing.
+- **An older key has the old icon.** Add the action again, or change the icon in the button editor.
 
 ## License
 
-Plugin code is available under the MIT License. See [LICENSE](LICENSE). MDI icon attribution is in [Assets/Mdi/NOTICE.md](Assets/Mdi/NOTICE.md).
+[MIT](LICENSE). To build the plugin yourself, see [DEVELOPMENT.md](DEVELOPMENT.md). The icons are from Material Design Icons, see [NOTICE](Assets/Mdi/NOTICE.md).
+
+This is an unofficial, community-made plugin. It is not affiliated with or endorsed by Microsoft.
+
+The animation is drawn from the plugin's own icons and labels. The keys have a dark gray background set in LoupixDeck.
